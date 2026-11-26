@@ -1,0 +1,46 @@
+{
+  "ancoraA": "2026-11-23",
+  "clientes": [
+    "C1",
+    "C2"
+  ],
+  "rotinas": [
+    {
+      "id": "rel",
+      "titulo": "Relatório diário",
+      "area": "Tráfego",
+      "quando": {},
+      "inicio": "08:30",
+      "fim": "09:00",
+      "passo": "Abrir o gerenciador de anúncios",
+      "porCliente": true
+    },
+    {
+      "id": "organizar",
+      "titulo": "Organizar a mesa",
+      "area": "Casa",
+      "quando": {
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "inicio": "18:30",
+      "fim": "19:15",
+      "passo": "Tirar os copos"
+    },
+    {
+      "id": "caminhada",
+      "titulo": "Caminhada",
+      "area": "Saúde",
+      "quando": {},
+      "inicio": "20:00",
+      "fim": "21:00",
+      "passo": "Calçar o tênis",
+      "expira": true
+    }
+  ]
+}

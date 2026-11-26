@@ -1,0 +1,27 @@
+:root { --fundo: #121418; --caixa: #1b1e24; --linha: #2c3038; --texto: #e6e8eb; --fraco: #9aa1ab; --acao: #7ec8a0; --alerta: #e7a36a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.45 -apple-system, system-ui, sans-serif; }
+main { max-width: 560px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px 110px; }
+nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--caixa); border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom); }
+nav button { flex: 1; border: 0; border-radius: 0; background: transparent; color: var(--fraco); min-height: 56px; }
+nav button[aria-current] { color: var(--acao); font-weight: 600; }
+h1 { font-size: 26px; margin: 8px 0; line-height: 1.25; overflow-wrap: anywhere; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+.fraco { color: var(--fraco); font-size: 15px; }
+.alerta { color: var(--alerta); font-weight: 600; }
+.caixa, details { background: var(--caixa); border: 1px solid var(--linha); border-radius: 12px; padding: 16px; margin: 12px 0; }
+summary { min-height: 32px; font-weight: 600; cursor: pointer; }
+button, input, select, textarea, a.botao { font: inherit; color: inherit; background: var(--fundo); border: 1px solid var(--linha); border-radius: 10px; min-height: 46px; padding: 10px 12px; }
+button { cursor: pointer; }
+a.botao { display: block; text-align: center; text-decoration: none; margin-top: 8px; }
+input, select, textarea { width: 100%; margin: 4px 0 10px; }
+input[type="checkbox"] { width: 24px; min-height: 24px; margin: 0; }
+textarea { min-height: 180px; resize: vertical; }
+label { display: block; font-size: 15px; color: var(--fraco); }
+.principal { background: var(--acao); border-color: var(--acao); color: #0d1b13; font-weight: 700; width: 100%; margin: 8px 0; }
+.linha { display: flex; gap: 8px; align-items: center; }
+.linha > * { flex: 1; min-width: 0; }
+.linha > input[type="checkbox"] { flex: 0 0 24px; }
+.cronometro { font-size: 40px; text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0; }
+#aviso { position: sticky; top: 0; z-index: 2; background: #3a2c1e; color: #ffd9b3; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+ul { padding-left: 20px; }

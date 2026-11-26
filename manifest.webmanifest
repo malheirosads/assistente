@@ -1,0 +1,9 @@
+{
+  "name": "Assistente",
+  "short_name": "Assistente",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121418",
+  "theme_color": "#121418",
+  "icons": [{ "src": "icone.png", "sizes": "180x180", "type": "image/png" }]
+}
