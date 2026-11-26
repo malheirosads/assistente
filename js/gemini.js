@@ -3,8 +3,31 @@ import { AREAS } from './sync.js';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta';
 
-export function criarGemini({ key, modelo, fetch = globalThis.fetch.bind(globalThis) }) {
-  async function pedir(caminho, corpo) {
+// Modelos leves primeiro: têm cota gratuita e sofrem menos com sobrecarga
+const PREFERIDOS = ['models/gemini-3.5-flash-lite', 'models/gemini-3.1-flash-lite', 'models/gemini-flash-lite-latest'];
+const ESPECIAIS = /preview|exp|image|tts|live|audio|omni/;
+
+export function escolherModelo(lista, atual) {
+  if (lista.includes(atual)) return atual;
+  const estaveis = lista.filter((m) => !ESPECIAIS.test(m));
+  return PREFERIDOS.find((m) => lista.includes(m))
+    ?? estaveis.find((m) => /flash-lite/.test(m))
+    ?? estaveis.find((m) => /flash/.test(m))
+    ?? lista[0] ?? '';
+}
+
+const ERROS = {
+  400: 'O Gemini recusou o pedido. Confira a chave em Mais.',
+  403: 'O Gemini não aceitou a chave. Confira a chave em Mais.',
+  404: 'Este modelo do Gemini não está disponível. Troque o modelo em Mais.',
+  429: 'Gemini no limite gratuito deste modelo. Espere ou troque o modelo em Mais.',
+};
+
+export function criarGemini({
+  key, modelo, fetch = globalThis.fetch.bind(globalThis),
+  espera = () => new Promise((r) => setTimeout(r, 2000)),
+}) {
+  async function pedir(caminho, corpo, repetir = true) {
     let r;
     try {
       r = await fetch(`${BASE}/${caminho}`, {
@@ -15,8 +38,15 @@ export function criarGemini({ key, modelo, fetch = globalThis.fetch.bind(globalT
     } catch {
       throw new Error('Sem conexão com o Gemini.');
     }
-    if (r.status === 429) throw new Error('Gemini no limite gratuito. Tente mais tarde.');
-    if (!r.ok) throw new Error('O Gemini recusou o pedido. Confira a chave e o modelo em Mais.');
+    // Sobrecarga do Google costuma passar em segundos: tenta mais uma vez
+    if (r.status >= 500) {
+      if (repetir) {
+        await espera();
+        return pedir(caminho, corpo, false);
+      }
+      throw new Error('O Gemini está sobrecarregado agora. Tente de novo em um minuto.');
+    }
+    if (!r.ok) throw new Error(ERROS[r.status] ?? ERROS[400]);
     return r.json();
   }
 

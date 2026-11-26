@@ -3,6 +3,7 @@ import { semana } from '../rotina.js';
 import { cartoesDoFreela, linkAgenda } from '../freelas.js';
 import { concluir } from '../sync.js';
 import { salvarArquivo } from '../arquivo.js';
+import { escolherModelo } from '../gemini.js';
 import { tentarEnviar } from './despejar.js';
 
 const secao = (titulo, aberta, ...filhos) => el('details', { open: aberta }, el('summary', {}, titulo), ...filhos);
@@ -128,8 +129,7 @@ function chaves(ctx) {
       if (geminiKey.value.trim()) {
         try {
           const lista = await ctx.gemini.modelos();
-          const escolhido = lista.includes(modelo.value) ? modelo.value
-            : lista.find((m) => /flash/.test(m) && !/image|tts|live|audio/.test(m)) ?? lista[0];
+          const escolhido = escolherModelo(lista, modelo.value);
           modelo.replaceChildren(...lista.map((m) => el('option', { value: m }, m.replace('models/', ''))));
           modelo.value = escolhido;
           ctx.store.salvarConfig({ modelo: escolhido });
